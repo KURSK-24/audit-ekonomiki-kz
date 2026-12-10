@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Аудит экономики контент-завода и чек-лист проверки расходов</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10.5mm 13mm 10.5mm 13mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+    color: #1c1917;
+    background: #ffffff;
+    font-size: 8.9pt;
+    line-height: 1.38;
+  }
+  .page-wrap {
+    width: 100%;
+  }
+  @media screen {
+    body {
+      background: #f5f5f4;
+      font-size: 15px;
+      line-height: 1.55;
+      padding: 24px 14px 48px;
+    }
+    .page-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 14px;
+      padding: 32px 34px;
+      box-shadow: 0 4px 24px rgba(28, 25, 23, 0.05);
+    }
+  }
+  .header {
+    border-bottom: 2px solid #1c1917;
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .header-main {
+    flex: 1 1 500px;
+  }
+  .kicker {
+    font-size: 8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #78716c;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 16.5pt;
+    line-height: 1.18;
+    font-weight: 750;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+  @media screen {
+    .kicker { font-size: 12px; }
+    h1 { font-size: 26px; }
+  }
+  .meta {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 8.6pt;
+    color: #57534e;
+  }
+  @media screen {
+    .meta { font-size: 13.5px; }
+  }
+  .meta span strong {
+    color: #1c1917;
+  }
+  .pdf-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #1c1917;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pdf-btn:hover {
+    background: #44403c;
+  }
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+  h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #e7e5e4;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: #1c1917;
+    margin-top: 8px;
+    margin-bottom: 3px;
+    break-after: avoid;
+  }
+  @media screen {
+    h2 { font-size: 19px; margin-top: 24px; margin-bottom: 10px; padding-bottom: 5px; }
+    h3 { font-size: 15.5px; }
+  }
+  p {
+    margin-bottom: 6px;
+  }
+  ul, ol {
+    padding-left: 17px;
+    margin-bottom: 6px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  @media screen {
+    p, ul, ol { margin-bottom: 10px; }
+    li { margin-bottom: 6px; }
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 9px 0 11px 0;
+  }
+  @media screen and (max-width: 680px) {
+    .page-wrap {
+      padding: 20px 16px;
+    }
+    .kpi-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .kpi-card {
+    border: 1px solid #e7e5e4;
+    border-radius: 7px;
+    padding: 8px 10px;
+    background: #fafaf9;
+  }
+  .kpi-card.alert {
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+  .kpi-card.good {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+  }
+  .kpi-label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #57534e;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-size: 12pt;
+    font-weight: 750;
+    color: #111827;
+    margin-bottom: 2px;
+  }
+  .kpi-card.alert .kpi-val {
+    color: #991b1b;
+  }
+  .kpi-card.good .kpi-val {
+    color: #166534;
+  }
+  .kpi-sub {
+    font-size: 8pt;
+    color: #57534e;
+    line-height: 1.3;
+  }
+  @media screen {
+    .kpi-card { padding: 13px 15px; }
+    .kpi-label { font-size: 11px; }
+    .kpi-val { font-size: 19px; }
+    .kpi-sub { font-size: 13px; }
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 8px 0;
+    font-size: 8.2pt;
+    line-height: 1.32;
+  }
+  @media screen {
+    table {
+      min-width: 640px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      margin: 10px 0 12px 0;
+    }
+  }
+  tr {
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #d6d3d1;
+    padding: 5px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  @media screen {
+    th, td { padding: 9px 11px; }
+  }
+  th {
+    background: #f5f5f4;
+    font-weight: 700;
+    color: #1c1917;
+  }
+  th.col-bad {
+    background: #fef2f2;
+    color: #991b1b;
+  }
+  td.col-bad {
+    background: #fffafa;
+  }
+  .note {
+    background: #f5f5f4;
+    border-left: 3px solid #44403c;
+    padding: 7px 10px;
+    font-size: 8.5pt;
+    color: #44403c;
+    margin: 7px 0 10px 0;
+    break-inside: avoid;
+  }
+  @media screen {
+    .note { padding: 11px 14px; font-size: 13.5px; margin: 12px 0 16px 0; }
+  }
+  .reason-box {
+    border: 1px solid #e7e5e4;
+    border-radius: 6px;
+    padding: 6px 9px;
+    margin-bottom: 5px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+  .reason-title {
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 2px;
+    font-size: 9pt;
+  }
+  .checklist-block {
+    border: 1px solid #d6d3d1;
+    border-radius: 7px;
+    padding: 6px 10px;
+    margin-bottom: 5px;
+    background: #fafaf9;
+    break-inside: avoid;
+  }
+  .checklist-block h3 {
+    margin-top: 0;
+    margin-bottom: 3px;
+    font-size: 9pt;
+    color: #111827;
+  }
+  .cta-box {
+    border: 1.5px solid #1c1917;
+    border-radius: 7px;
+    padding: 7px 11px;
+    margin-top: 7px;
+    background: #fafaf9;
+    break-inside: avoid;
+  }
+  .cta-box h2 {
+    margin-top: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 5px;
+  }
+  @media screen {
+    .reason-box { padding: 12px 15px; margin-bottom: 10px; }
+    .reason-title { font-size: 15px; margin-bottom: 4px; }
+    .checklist-block { padding: 13px 16px; margin-bottom: 10px; }
+    .checklist-block h3 { font-size: 15px; margin-bottom: 6px; }
+    .cta-box { padding: 16px 18px; margin-top: 16px; }
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.2pt;
+    background: #f5f5f4;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  @media screen {
+    code { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<div class="header">
+  <div class="header-main">
+    <div class="kicker">Предварительный разбор и чек-лист для проверки</div>
+    <h1>Аудит экономики контент-завода: куда утекают $2 000/мес и $100/день</h1>
+    <div class="meta">
+      <span><strong>Подготовили:</strong> Елена Курскова и Роман Смирнов («Среда продаж»)</span>
+      <span><strong>Для:</strong> Натальи и технической команды</span>
+      <span><strong>Дата:</strong> 10.12.2026</span>
+    </div>
+  </div>
+  <a class="pdf-btn no-print" href="./audit-ekonomiki-kz.pdf" download>Скачать PDF (2 стр.)</a>
+</div>
+
+<p>По вводным из переписки виден резкий перекос между объёмом готового контента и бюджетом на токены и серверы. Ниже собрано честное сравнение с нашими живыми логами за последнюю неделю, 5 наиболее вероятных точек утечки бюджета и точный список данных, которые нужно выгрузить из админок</p>
+
+<div class="kpi-row">
+  <div class="kpi-card alert">
+    <div class="kpi-label">Ваша текущая картина</div>
+    <div class="kpi-val">~$2 000/мес + $100/день</div>
+    <div class="kpi-sub">30-60 ед./мес (1 ед./день после отключения 2 аккаунтов) -> $33-$67+ за 1 единицу</div>
+  </div>
+  <div class="kpi-card good">
+    <div class="kpi-label">Наша практика (2 подписки)</div>
+    <div class="kpi-val">$40/мес суммарно</div>
+    <div class="kpi-sub">Подписки по $20 (Claude Code + Antigravity), рендер видео и слайдов локально = $0</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Наш выпуск за 1 неделю</div>
+    <div class="kpi-val">80+ единиц и сайтов</div>
+    <div class="kpi-sub">10+ каруселей, ~51 видео (с пробниками), 12 веб-страниц, 44 поста/статьи, 3 бота</div>
+  </div>
+</div>
+
+<h2>1. Сравнительная таблица: объём задач и стоимость</h2>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th style="width: 18%;">Параметр</th>
+      <th style="width: 28%;">Наша практика: Claude Code (6 дней, 03.12 - 09.12)</th>
+      <th style="width: 28%;">Наша практика: Antigravity / Gemini (4 дня: 01-03.12 и 09.12)</th>
+      <th class="col-bad" style="width: 26%;">Ваша картина (по вводным из чата)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Тариф и расход</strong></td>
+      <td><strong>~$20/мес</strong> (подписка Pro)</td>
+      <td><strong>~$20/мес</strong> (подписка)</td>
+      <td class="col-bad"><strong>~$2 000/мес</strong> на ИИ и сервера + <strong>$100/день</strong> после лимитов (3 дня подряд)</td>
+    </tr>
+    <tr>
+      <td><strong>Нагрузка по логам</strong></td>
+      <td>3 440 запросов (99,6% на флагмане Opus): <code>14,8 млн</code> запись кэша + <code>636,8 млн</code> кэш + <code>2,91 млн</code> выход</td>
+      <td>184 промпта: <code>28,6 млн</code> новых входных + <code>337,9 млн</code> кэша + <code>1,96 млн</code> выходных</td>
+      <td class="col-bad">Неизвестно (общая командная подписка без детализации по людям и кронам)</td>
+    </tr>
+    <tr>
+      <td><strong>Карусели</strong></td>
+      <td><strong>10+ каруселей</strong> по 10 слайдов + банк на 31 заголовок</td>
+      <td>Правки и сборка визуальных элементов</td>
+      <td class="col-bad">До 1 ед./день на активный аккаунт</td>
+    </tr>
+    <tr>
+      <td><strong>Видео / Reels</strong></td>
+      <td><strong>~40 видео</strong> (20 основных роликов/нарезок с субтитрами + 20 уникализированных пробников)</td>
+      <td><strong>11 видео-единиц</strong> (9 смонтированных ленивых рилсов и клипов + сценарий и разбор 2 доноров)</td>
+      <td class="col-bad">До 1 ед./день на активный аккаунт (2 аккаунта из 3 отключены 2 недели назад)</td>
+    </tr>
+    <tr>
+      <td><strong>Сайты, тесты, калькуляторы</strong></td>
+      <td><strong>6 веб-продуктов</strong> (лендинги, тесты-лид-магниты, калькуляторы с мобильной проверкой)</td>
+      <td><strong>6 веб-страниц</strong> (стратегия, калькулятор-меню, лид-магнит, 2 портфолио, 2 страницы стратегии)</td>
+      <td class="col-bad">Нет данных</td>
+    </tr>
+    <tr>
+      <td><strong>Посты, статьи, боты, PDF</strong></td>
+      <td><strong>~20 постов и статей</strong>, 3 воронки в BotHelp, 2 PDF на 30 и 43 стр., 2 аудита Метрики</td>
+      <td><strong>24 поста и бот-текста</strong>, 1 статья со скринами, 3D-логотип + бланк А4, планы и аудиты</td>
+      <td class="col-bad">Нет данных</td>
+    </tr>
+    <tr>
+      <td><strong>Стоимость ИИ на 1 единицу</strong></td>
+      <td>При бюджете $40-60/мес (2-3 аккаунта по $20) - <strong>менее $0,50/ед.</strong>, локальный рендер = $0</td>
+      <td>При бюджете $40-60/мес - <strong>менее $0,50/ед.</strong>, локальный рендер = $0</td>
+      <td class="col-bad"><strong>$33 - $67+ за 1 единицу</strong> (при 30-60 ед./мес на $2 000+)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note">
+  <strong>Важное пояснение:</strong> даже если к нашей связке добавить HeyGen и платную озвучку/генеративку для видео с аватаром, адекватный бюджет на выпуск 1-3 единиц контента в день составляет десятки или пару сотен долларов в месяц, но никак не $2 000/мес и $100/день сверху
+</div>
+
+<h2>2. Пять причин, почему уходят $2 000/мес и $100/день</h2>
+
+<div class="reason-box">
+  <div class="reason-title">1. Включено автосписание сверх лимита (Extra Usage / API pay-as-you-go)</div>
+  Симптом «лимиты кончились и он 3 дня жрал по $100 в день» означает, что на командной подписке или в API-кабинете включён овердрафт с карты. Пока есть квота подписки - цена фиксирована. Как только квота сгорает, каждый перечитанный миллион токенов контекста списывается по коммерческим ценам API
+</div>
+
+<div class="reason-box">
+  <div class="reason-title">2. Флагманская модель стоит на конвейерной рутине (перерасход в 5-15 раз)</div>
+  В контент-заводе около 80% операций - это парсинг, очистка транскриптов, черновики, проверка формата и работа субагентов. Если везде по умолчанию стоит тяжёлая модель уровня Opus вместо быстрых моделей (Sonnet / Haiku / Flash), лимит сгорает на рутине без прироста качества результата
+</div>
+
+<div class="reason-box">
+  <div class="reason-title">3. Раздутый контекст и перечитывание истории (cache_read)</div>
+  Замер из наших логов: один длинный чат на 25 правок прокрутил <strong>88,3 млн кэш-токенов</strong> (история перечитывается целиком на каждом шаге), а короткий модульный чат под 4 поста по готовым правилам - всего <strong>3,4 млн</strong> (в 26 раз меньше). Если сотрудники не закрывают старые чаты и не выносят правила в локальные файлы проекта, контекст раздувается за пару часов
+</div>
+
+<div class="reason-box">
+  <div class="reason-title">4. Утечка на серверах: кроны, парсинг доноров без дедупликации и циклы ошибок</div>
+  Под 1 ролик/карусель в день серверные мощности на сотни долларов не требуются. На сервере бюджет сжигают два типичных бага: повторный разбор одних и тех же постов доноров по расписанию (крон каждые N минут гонит массив в LLM) и бесконечные повторы при ошибке без жёсткого стоп-крана (<code>hard cap</code>). Такой цикл способен сжигать $100/день даже при отключённых аккаунтах
+</div>
+
+<div class="reason-box">
+  <div class="reason-title">5. Платный облачный рендер, дубли «в корзину» и нет квот в командном кабинете</div>
+  Если монтаж, субтитры и генерация видео (HeyGen и др.) идут через облачные API без предварительных текстовых гейтов (по 5-10 генераций на 1 итоговый ролик) вместо локальной сборки на Python + FFmpeg + Remotion ($0 за рендер), чек взлетает кратно. Плюс в командной подписке без лимитов на человека невозможно исключить сторонние или тестовые прогоны за счёт общего счёта школы
+</div>
+
+<h2>3. Чек-лист: что запросить у техспеца и команды для проверки</h2>
+
+<p>Чтобы провести предметный разбор в переписке на основе твёрдых фактов из админок, а не догадок, соберите 5 пунктов ниже. Если расходы окажутся оправданными другими задачами школы - мы увидим это сразу по выгрузке; если есть утечка - покажем точную точку потерь</p>
+
+<div class="checklist-block">
+  <h3>Блок А. Финансовая разбивка за прошлый и текущий месяц (в $)</h3>
+  <ol>
+    <li><strong>Таблица расходов по каждому сервису отдельно:</strong> LLM-подписки vs Extra Usage / API (Claude, OpenAI, Cursor, OpenRouter); видео и звук (HeyGen, ElevenLabs, генеративка); парсинг (Apify, прокси); сервера (количество VPS, стоимость каждого и что конкретно на нём работает)</li>
+  </ol>
+</div>
+
+<div class="checklist-block">
+  <h3>Блок Б. Выгрузка биллинга и Usage командной подписки</h3>
+  <ol start="2">
+    <li><strong>Скриншоты Billing / Usage за последние 7-14 дней:</strong> расход по дням (особенно за 3 дня по $100/день), разбивка по участникам (seats) или API-ключам, разбивка по моделям (<code>Opus</code>, <code>Sonnet</code>, <code>Haiku</code>, <code>GPT</code> и др.) и статус опции <code>Extra Usage</code> / <code>Spend Limit</code></li>
+  </ol>
+</div>
+
+<div class="checklist-block">
+  <h3>Блок В. Пайплайн 1 единицы контента, кроны и доступы</h3>
+  <ol start="3">
+    <li><strong>Путь 1 ролика и 1 карусели по шагам:</strong> сколько запросов к ИИ уходит на 1 единицу, какая модель на каждом этапе, где физически собирается видео/карусель (локально кодом или в платных облачных сервисах) и сколько черновых дублей HeyGen/генеративки уходит в брак</li>
+    <li><strong>Список всех серверных кронов и фоновых скриптов:</strong> что запускается по таймеру (доноры, автопостинг, боты), с какой частотой, как отсекаются уже обработанные материалы и стоит ли программный потолок трат в сутки (<code>hard cap</code>)</li>
+    <li><strong>Список всех пользователей и ключей:</strong> сколько людей подключены к командной подписке и серверным API, и заданы ли персональные лимиты</li>
+  </ol>
+</div>
+
+<div class="cta-box">
+  <h2>4. Как пройдёт письменный аудит-разбор в переписке (без созвонов)</h2>
+  <ol>
+    <li><strong>Предварительная проверка до оплаты:</strong> вы присылаете ответы и скрины по чек-листу выше. Мы сверяем цифры: если расход объективно оправдан другими задачами школы, честно говорим об этом сразу</li>
+    <li><strong>Готовый письменный отчёт и план оптимизации в переписке:</strong> раскладываем каждую дыру по фактам, показываем какие списания ($100/день) и настройки отключить сразу, как развести модели по сложности задач, перевести сборку роликов и каруселей на локальный рендер за $0 и выдаём чёткое ТЗ вашему техспецу по снижению себестоимости контента в разы</li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>
